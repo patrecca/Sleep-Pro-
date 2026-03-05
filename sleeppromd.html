@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Pro MD – Evidence-Based Sleep Medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #2C1810;
+    --walnut: #4A2C1A;
+    --mid-brown: #7A5C44;
+    --terracotta: #B85C38;
+    --clay: #C8704A;
+    --amber: #C9883A;
+    --gold: #D4A853;
+    --sand: #E8D5B0;
+    --parchment: #F2EAD8;
+    --cream: #FAF6EE;
+    --sage: #7A9E7E;
+    --deep-sage: #4A6741;
+    --light-sage: #B8D4BA;
+    --mist: #E8EDEA;
+    --white: #FFFFFF;
+    --text-dark: #2C1810;
+    --text-mid: #5A3E2B;
+    --text-light: #8A7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; font-weight: 300; color: var(--text-dark); background: var(--cream); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,246,238,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,112,74,0.12);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between;
+    height: 72px; transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(44,24,16,0.1); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--espresso); text-decoration: none; letter-spacing: 0.02em; display: flex; align-items: center; gap: 0.7rem; }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-logo-icon { width: 38px; height: 38px; flex-shrink: 0; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-name { font-size: 1.3rem; }
+  .nav-logo-title { font-size: 0.58rem; font-weight: 400; letter-spacing: 0.08em; color: var(--text-light); text-transform: uppercase; margin-top: 0.15rem; font-family: 'Jost', sans-serif; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-brown); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta { background: var(--terracotta) !important; color: var(--white) !important; padding: 0.6rem 1.4rem; border-radius: 2px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--walnut) !important; }
+
+  /* HERO */
+  #home { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 5% 6rem 8%; background: var(--cream); }
+  .hero-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--terracotta); }
+  .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem,6vw,6rem); font-weight: 300; line-height: 1.0; color: var(--espresso); margin-bottom: 1rem; }
+  .hero-headline em { font-style: italic; color: var(--terracotta); }
+  .hero-sub { font-size: 1.05rem; font-weight: 300; line-height: 1.7; color: var(--text-mid); max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { background: var(--terracotta); color: var(--white); padding: 0.9rem 2rem; text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; transition: all 0.2s; border: none; cursor: pointer; display: inline-block; }
+  .btn-primary:hover { background: var(--walnut); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,92,56,0.3); }
+  .btn-outline { background: transparent; color: var(--espresso); padding: 0.9rem 2rem; text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; border: 1.5px solid var(--espresso); transition: all 0.2s; cursor: pointer; display: inline-block; }
+  .btn-outline:hover { background: var(--espresso); color: var(--cream); transform: translateY(-2px); }
+  .hero-metrics { display: flex; gap: 2.5rem; }
+  .metric { display: flex; flex-direction: column; }
+  .metric-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--terracotta); line-height: 1; }
+  .metric-label { font-size: 0.72rem; font-weight: 400; color: var(--text-light); letter-spacing: 0.05em; margin-top: 0.25rem; }
+  .hero-right { background: linear-gradient(135deg,var(--walnut),var(--espresso)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6rem 8% 6rem 6%; position: relative; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle,rgba(201,136,58,0.12),transparent 70%); pointer-events: none; }
+  .moon-visual { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle at 35% 35%,#F2EAD8,#C9883A 60%,#7A5C44); box-shadow: 0 0 60px rgba(201,136,58,0.3),inset -15px -15px 40px rgba(44,24,16,0.5); animation: moonpulse 5s ease-in-out infinite; margin-bottom: 3rem; }
+  @keyframes moonpulse { 0%,100% { box-shadow: 0 0 60px rgba(201,136,58,0.3),inset -15px -15px 40px rgba(44,24,16,0.5); } 50% { box-shadow: 0 0 100px rgba(201,136,58,0.5),inset -15px -15px 40px rgba(44,24,16,0.5); } }
+  .hero-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; font-style: italic; color: var(--sand); text-align: center; line-height: 1.5; margin-bottom: 1.5rem; max-width: 340px; }
+  .hero-quote-attr { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gold); text-align: center; text-transform: uppercase; margin-bottom: 3rem; }
+  .hero-stars { display: flex; gap: 0.3rem; color: var(--gold); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .hero-rating-text { font-size: 0.78rem; color: rgba(232,213,176,0.7); text-align: center; letter-spacing: 0.05em; }
+
+  /* SECTIONS COMMON */
+  .section-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--terracotta); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,4vw,3.5rem); font-weight: 400; line-height: 1.15; color: var(--espresso); margin-bottom: 1.5rem; }
+
+  /* PAIN */
+  #pain { padding: 8rem 8%; background: var(--parchment); }
+  .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .pain-copy p { font-size: 1rem; line-height: 1.8; color: var(--text-mid); margin-bottom: 1.2rem; }
+  .pain-highlight { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--walnut); border-left: 3px solid var(--terracotta); padding-left: 1.2rem; margin: 2rem 0; }
+  .pain-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .pain-card { background: var(--white); padding: 1.5rem; border-radius: 4px; border-bottom: 3px solid transparent; transition: all 0.3s; box-shadow: 0 2px 12px rgba(44,24,16,0.06); }
+  .pain-card:hover { border-bottom-color: var(--terracotta); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,24,16,0.1); }
+  .pain-card-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .pain-card h4 { font-size: 0.9rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.4rem; }
+  .pain-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+  /* STATS */
+  .stats-band { background: var(--espresso); padding: 4rem 8%; display: grid; grid-template-columns: repeat(4,1fr); gap: 3rem; position: relative; overflow: hidden; }
+  .stats-band::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle,rgba(201,136,58,0.06),transparent 70%); pointer-events: none; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 600; color: var(--gold); line-height: 1; margin-bottom: 0.5rem; }
+  .stat-label { font-size: 0.82rem; color: var(--sand); letter-spacing: 0.05em; line-height: 1.4; }
+
+  /* ABOUT */
+  #about { padding: 8rem 8%; background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: center; }
+  .about-photo-wrap { position: relative; }
+  .about-photo { width: 100%; aspect-ratio: 3/4; background: linear-gradient(145deg,var(--sand),var(--parchment)); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--mid-brown); box-shadow: 0 16px 48px rgba(44,24,16,0.12); }
+  .about-badge { position: absolute; bottom: -20px; right: -20px; background: var(--terracotta); color: var(--white); padding: 1.2rem; border-radius: 4px; text-align: center; box-shadow: 0 8px 24px rgba(184,92,56,0.3); max-width: 160px; }
+  .about-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; display: block; line-height: 1; }
+  .about-badge-text { font-size: 0.7rem; letter-spacing: 0.08em; opacity: 0.9; text-transform: uppercase; margin-top: 0.3rem; display: block; }
+  .about-content p { font-size: 1rem; line-height: 1.8; color: var(--text-mid); margin-bottom: 1.2rem; }
+  .credentials { list-style: none; margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .credentials li { font-size: 0.82rem; color: var(--text-mid); display: flex; align-items: center; gap: 0.6rem; }
+  .credentials li::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); flex-shrink: 0; }
+
+  /* PROGRAM */
+  #program { padding: 8rem 8%; background: var(--parchment); }
+  .program-header { text-align: center; margin-bottom: 5rem; max-width: 640px; margin-left: auto; margin-right: auto; }
+  .program-header .section-tag { justify-content: center; }
+  .program-header .section-tag::before { display: none; }
+  .program-header p { font-size: 1rem; color: var(--text-mid); line-height: 1.7; margin-top: 1rem; }
+  .program-steps { display: flex; flex-direction: column; gap: 2rem; max-width: 860px; margin: 0 auto; }
+  .program-step { display: grid; grid-template-columns: 80px 1fr; gap: 2.5rem; align-items: start; background: var(--white); padding: 2.5rem; border-radius: 4px; box-shadow: 0 2px 16px rgba(44,24,16,0.06); transition: all 0.3s; }
+  .program-step:hover { transform: translateX(6px); box-shadow: 0 8px 32px rgba(44,24,16,0.1); }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--sand); line-height: 1; }
+  .step-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+  .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.2rem; }
+  .step-subtitle { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.8rem; font-style: italic; }
+  .step-desc { font-size: 0.92rem; color: var(--text-mid); line-height: 1.7; }
+  .step-session { display: inline-block; margin-top: 0.8rem; background: var(--parchment); color: var(--walnut); padding: 0.25rem 0.8rem; border-radius: 20px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; }
+  .step-bullets { list-style: none; margin: 0.5rem 0 0.5rem; }
+  .step-bullets li { font-size: 0.88rem; color: var(--text-mid); padding: 0.3rem 0 0.3rem 1.2rem; position: relative; line-height: 1.5; }
+  .step-bullets li::before { content: ''; position: absolute; left: 0; top: 0.75rem; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+
+  /* SCIENCE */
+  #science { padding: 8rem 8%; background: var(--espresso); }
+  .science-header { text-align: center; margin-bottom: 4rem; }
+  .science-header .section-tag { justify-content: center; color: var(--gold); }
+  .science-header .section-tag::before { display: none; }
+  .science-header .section-title { color: var(--sand); }
+  .science-header p { color: rgba(232,213,176,0.7); font-size: 1rem; line-height: 1.6; margin-top: 1rem; }
+  .quotes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .quote-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(232,213,176,0.1); padding: 2.5rem; border-radius: 4px; transition: all 0.3s; position: relative; }
+  .quote-card:hover { background: rgba(201,136,58,0.1); border-color: rgba(201,136,58,0.3); transform: translateY(-4px); }
+  .quote-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; color: rgba(212,168,83,0.15); position: absolute; top: 1rem; right: 1.5rem; line-height: 1; user-select: none; }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; font-weight: 300; color: var(--sand); line-height: 1.6; margin-bottom: 1.5rem; }
+  .quote-attr { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .quote-title { font-size: 0.72rem; color: rgba(232,213,176,0.5); margin-top: 0.2rem; }
+
+  /* EDUCATION */
+  #insomnia { padding: 8rem 8%; background: var(--cream); }
+  .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 4rem; }
+  .info-card { background: var(--parchment); padding: 2rem; border-radius: 4px; transition: all 0.3s; }
+  .info-card:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(44,24,16,0.08); }
+  .info-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .info-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.6rem; }
+  .info-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+  .info-fact { margin-top: 1rem; background: var(--espresso); color: var(--sand); padding: 0.8rem 1rem; border-radius: 3px; font-size: 0.78rem; line-height: 1.5; }
+
+  /* RESULTS */
+  #results { padding: 8rem 8%; background: var(--espresso); }
+  .results-header { text-align: center; margin-bottom: 4rem; }
+  .results-header .section-tag { justify-content: center; color: var(--gold); }
+  .results-header .section-tag::before { display: none; }
+  .results-header .section-title { color: var(--sand); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-bottom: 4rem; }
+  .testimonial { background: rgba(255,255,255,0.05); border: 1px solid rgba(232,213,176,0.1); padding: 2rem; border-radius: 4px; }
+  .testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--sand); line-height: 1.6; margin-bottom: 1.5rem; }
+  .testimonial-name { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; color: var(--gold); text-transform: uppercase; }
+  .testimonial-detail { font-size: 0.72rem; color: rgba(232,213,176,0.5); margin-top: 0.2rem; }
+  .outcomes-strip { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(232,213,176,0.15); padding-top: 3rem; }
+  .outcome { text-align: center; padding: 1.5rem; border-right: 1px solid rgba(232,213,176,0.15); }
+  .outcome:last-child { border-right: none; }
+  .outcome-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--gold); display: block; line-height: 1; }
+  .outcome-label { font-size: 0.78rem; color: var(--sand); margin-top: 0.5rem; line-height: 1.4; }
+
+  /* BLOGS */
+  #blogs { padding: 8rem 8%; background: var(--parchment); }
+  .blogs-header { margin-bottom: 4rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  .blogs-intro p { font-size: 1rem; color: var(--text-mid); max-width: 480px; margin-top: 0.8rem; line-height: 1.6; }
+  .view-all { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.2s; white-space: nowrap; }
+  .view-all:hover { gap: 1rem; }
+  .blogs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .blog-card { background: var(--white); border-radius: 4px; overflow: hidden; box-shadow: 0 2px 12px rgba(44,24,16,0.06); cursor: pointer; transition: all 0.3s; }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(44,24,16,0.12); }
+  .blog-card.featured { grid-column: span 2; }
+  .blog-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; overflow: hidden; }
+  .blog-card.featured .blog-img { height: 260px; }
+  .blog-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top,rgba(44,24,16,0.4),transparent); }
+  .blog-body { padding: 1.5rem; }
+  .blog-tag-pill { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .blog-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--espresso); line-height: 1.3; margin-bottom: 0.6rem; }
+  .blog-card.featured .blog-title { font-size: 1.5rem; }
+  .blog-excerpt { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; }
+  .blog-read { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); display: flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; }
+  .blog-card:hover .blog-read { gap: 0.8rem; }
+
+  /* CONTACT */
+  #contact { padding: 8rem 8%; background: linear-gradient(135deg,var(--walnut),var(--espresso)); position: relative; overflow: hidden; }
+  #contact::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle,rgba(201,136,58,0.08),transparent 70%); pointer-events: none; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .contact-left .section-tag { color: var(--gold); }
+  .contact-left .section-tag::before { background: var(--gold); }
+  .contact-left .section-title { color: var(--sand); }
+  .contact-left p { font-size: 1rem; color: rgba(232,213,176,0.75); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-email-btn { display: inline-flex; align-items: center; gap: 0.8rem; background: var(--terracotta); color: var(--white); padding: 1rem 2rem; border-radius: 2px; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; transition: all 0.2s; margin-bottom: 2.5rem; }
+  .contact-email-btn:hover { background: var(--clay); transform: translateY(-2px); }
+  .contact-details { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-detail { display: flex; align-items: center; gap: 1rem; font-size: 0.88rem; color: rgba(232,213,176,0.6); }
+  .contact-detail-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(232,213,176,0.1); padding: 2.5rem; border-radius: 4px; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(232,213,176,0.15); border-radius: 2px; padding: 0.75rem 1rem; color: var(--sand); font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300; transition: border-color 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(201,136,58,0.5); }
+  .form-group select option { background: var(--espresso); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit { width: 100%; background: var(--terracotta); color: var(--white); border: none; padding: 1rem; border-radius: 2px; font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; }
+  .form-submit:hover { background: var(--clay); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--espresso); padding: 4rem 8% 2rem; border-top: 1px solid rgba(232,213,176,0.08); }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .nav-logo { display: inline-block; margin-bottom: 1rem; font-size: 1.3rem; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(232,213,176,0.5); line-height: 1.6; }
+  .footer-col h4 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { font-size: 0.82rem; color: rgba(232,213,176,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--sand); }
+  .footer-bottom { border-top: 1px solid rgba(232,213,176,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(232,213,176,0.3); }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(44,24,16,0.85); z-index: 2000; backdrop-filter: blur(4px); }
+  .modal-overlay.active { display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal { background: var(--cream); max-width: 760px; width: 90%; max-height: 85vh; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { background: linear-gradient(135deg,var(--walnut),var(--espresso)); padding: 2.5rem 2.5rem 2rem; position: relative; }
+  .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.1); border: none; color: var(--sand); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+  .modal-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--sand); line-height: 1.2; padding-right: 3rem; }
+  .modal-body { padding: 2.5rem; overflow-y: auto; flex: 1; }
+  .modal-body p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; }
+  .modal-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: var(--espresso); margin: 2rem 0 0.8rem; }
+  .modal-body ul { list-style: none; margin-bottom: 1.2rem; }
+  .modal-body ul li { font-size: 0.92rem; color: var(--text-mid); padding: 0.4rem 0 0.4rem 1.2rem; position: relative; line-height: 1.6; }
+  .modal-body ul li::before { content: ''; position: absolute; left: 0; top: 0.9rem; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+  .modal-body .highlight-box { background: var(--parchment); border-left: 3px solid var(--terracotta); padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+  .modal-body .highlight-box p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--walnut); margin: 0; }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    #home { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; padding: 4rem 8%; }
+    .pain-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .blogs-grid { grid-template-columns: 1fr 1fr; }
+    .blog-card.featured { grid-column: span 2; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .outcomes-strip { grid-template-columns: 1fr 1fr; border-top: none; padding-top: 0; }
+    .outcome { border-right: none; border-bottom: 1px solid rgba(232,213,176,0.15); padding: 2rem; }
+    .quotes-grid { grid-template-columns: 1fr; }
+    .stats-band { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav .nav-links { display: none; }
+    .hero-left { padding: 4rem 5%; }
+    .pain-cards { grid-template-columns: 1fr; }
+    .blogs-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .blogs-grid { grid-template-columns: 1fr; }
+    .blog-card.featured { grid-column: auto; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .credentials { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-metrics { flex-wrap: wrap; gap: 1.5rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .program-step { grid-template-columns: 1fr; gap: 1rem; }
+    .step-num { font-size: 2.5rem; }
+    .about-badge { bottom: 1rem; right: 1rem; }
+    .about-photo { aspect-ratio: 16/9; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="18" fill="#F2EAD8" stroke="#E8D5B0" stroke-width="1"/>
+      <path d="M24 10.5C18.2 10.5 13.5 15.2 13.5 21C13.5 26.8 18.2 31.5 24 31.5C24.8 31.5 25.6 31.4 26.3 31.2C23.2 30 21 27 21 23.5C21 18.8 24.8 15 29.5 15C29.8 15 30.1 15 30.4 15.1C28.9 12.4 26.7 10.5 24 10.5Z" fill="#B85C38"/>
+      <circle cx="25" cy="14" r="1.2" fill="#D4A853" opacity="0.7"/>
+      <circle cx="28" cy="12" r="0.7" fill="#D4A853" opacity="0.5"/>
+      <circle cx="27" cy="17" r="0.5" fill="#D4A853" opacity="0.4"/>
+    </svg>
+    <span class="nav-logo-text">
+      <span class="nav-logo-name">Sleep Pro <span>MD</span></span>
+      <span class="nav-logo-title">Dr. Rebecca Kempton · Behavioral Sleep Coach</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#pain">The Problem</a></li>
+    <li><a href="#program">The Program</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blogs">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consult</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Evidence-Based Sleep Medicine</div>
+    <h1 class="hero-headline">Finally.<br><em>Real</em><br>Sleep.</h1>
+    <p class="hero-sub">You've tried everything — melatonin, sleep trackers, counting sheep. Dr. Rebecca Kempton, MD offers the only treatment the American College of Physicians endorses as first-line therapy for insomnia. No pills. No dependency. Lasting results.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book Free 20-Min Consult</a>
+      <a href="#program" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric"><span class="metric-num">80%</span><span class="metric-label">Success rate<br>with CBT-I</span></div>
+      <div class="metric"><span class="metric-num">13+</span><span class="metric-label">Years clinical<br>experience</span></div>
+      <div class="metric"><span class="metric-num">5,000+</span><span class="metric-label">Clients<br>worldwide</span></div>
+      <div class="metric"><span class="metric-num">MD</span><span class="metric-label">CBT-I<br>Certified</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="moon-visual"></div>
+    <p class="hero-quote">"Sleep is not a luxury. It's the foundation of everything — your health, your mood, your memory, your life."</p>
+    <p class="hero-quote-attr">— Sleep Pro MD · Evidence-Based Sleep Medicine</p>
+    <div class="hero-stars">★★★★★</div>
+    <p class="hero-rating-text">Rated 5.0 · Worldwide Telehealth</p>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="pain-grid">
+    <div class="pain-copy reveal">
+      <div class="section-tag">You Are Not Alone</div>
+      <h2 class="section-title">The exhaustion nobody talks about</h2>
+      <p>There's a specific kind of tired that insomnia creates — not just physical fatigue, but a bone-deep weariness from lying awake night after night while the rest of the world sleeps. You're exhausted, but your body feels completely wired.</p>
+      <p>You've probably tried sleeping pills, melatonin, herbal teas, white noise, meditation apps — and nothing has worked. Or perhaps they worked briefly before failing you entirely. That's not a failure of willpower. That's insomnia working exactly as it does.</p>
+      <div class="pain-highlight">"There's only one cause of long-term insomnia: conditioned arousal — when your brain has learned to be hyperactivated the moment you enter the bedroom. But what is learned can be unlearned."</div>
+      <p>The good news? What is learned can be unlearned. CBT-I doesn't just mask your symptoms. It addresses the root cause and produces lasting, medication-free results for 75–80% of patients. And it outperforms every sleeping pill in head-to-head clinical trials.</p>
+    </div>
+    <div class="pain-cards reveal d2">
+      <div class="pain-card"><div class="pain-card-icon">🌑</div><h4>3AM Wide Awake</h4><p>You wake at 3am and your mind immediately switches on, racing through tomorrow's worries.</p></div>
+      <div class="pain-card"><div class="pain-card-icon">☁️</div><h4>Exhausted All Day</h4><p>You drag through every day in a fog, unable to think clearly or feel present with the people you love.</p></div>
+      <div class="pain-card"><div class="pain-card-icon">💊</div><h4>Pills Stopped Working</h4><p>Sleep medications that once helped have lost their effect, leaving you dependent and still sleepless.</p></div>
+      <div class="pain-card"><div class="pain-card-icon">😰</div><h4>Dreading Bedtime</h4><p>Your bedroom has become the place you go to stare at the ceiling — not the sanctuary it should be.</p></div>
+      <div class="pain-card"><div class="pain-card-icon">🌀</div><h4>Racing Thoughts</h4><p>The harder you try to fall asleep, the more awake you feel. Your mind refuses to quiet down.</p></div>
+      <div class="pain-card"><div class="pain-card-icon">⏸️</div><h4>Life on Hold</h4><p>You're showing up to your life half-present — at work, with family, everywhere — and it shows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item reveal"><div class="stat-num">70M</div><div class="stat-label">Americans with<br>chronic sleep disorders</div></div>
+  <div class="stat-item reveal d1"><div class="stat-num">⅓</div><div class="stat-label">Of adults report<br>insomnia symptoms</div></div>
+  <div class="stat-item reveal d2"><div class="stat-num">3×</div><div class="stat-label">Higher risk of depression<br>with chronic insomnia</div></div>
+  <div class="stat-item reveal d3"><div class="stat-num">80%</div><div class="stat-label">Success rate with<br>proper CBT-I treatment</div></div>
+</div>
+
+<!-- PROGRAM -->
+<section id="program">
+  <div class="program-header reveal">
+    <div class="section-tag" style="justify-content:center">The Method</div>
+    <h2 class="section-title">The Restore Method™</h2>
+    <p>A physician-designed, 5-session CBT-I program that addresses the root cause of your insomnia — not just the symptoms. Evidence-based. Medication-free. Lasting results. Endorsed by the American College of Physicians as the gold-standard treatment for chronic insomnia.</p>
+  </div>
+  <div class="program-steps">
+    <div class="program-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-tag">Session One · Cognitive Restructuring</div>
+        <div class="step-title">REFRAME</div>
+        <div class="step-subtitle">Breaking the cycle of anxious sleep thoughts</div>
+        <p class="step-desc">Identify and rewire the thought patterns keeping you awake:</p>
+        <ul class="step-bullets">
+          <li>Spot Negative Sleep Thoughts (NSTs) driving your anxiety</li>
+          <li>Replace distortions with accurate, calming sleep beliefs</li>
+          <li>Establish a Worry Window to stop bedtime mind-racing</li>
+        </ul>
+        <span class="step-session">Session 1 of 5</span>
+      </div>
+    </div>
+    <div class="program-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-tag">Session Two · Sleep Scheduling</div>
+        <div class="step-title">RHYTHM</div>
+        <div class="step-subtitle">Setting your body's master internal clock</div>
+        <p class="step-desc">Set your body's master clock for deep, predictable sleep:</p>
+        <ul class="step-bullets">
+          <li>Anchor your circadian rhythm with a consistent wake time</li>
+          <li>Calibrate time-in-bed to match your actual sleep capacity</li>
+          <li>Use sleep restriction to build powerful, unavoidable sleep pressure</li>
+        </ul>
+        <span class="step-session">Session 2 of 5</span>
+      </div>
+    </div>
+    <div class="program-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-tag">Session Three · Stimulus Control</div>
+        <div class="step-title">REBUILD</div>
+        <div class="step-subtitle">Reconditioning your bed as a place of sleep, not stress</div>
+        <p class="step-desc">Recondition your brain to associate bed with sleep — not stress:</p>
+        <ul class="step-bullets">
+          <li>Break the conditioned arousal response your bed triggers</li>
+          <li>Apply the Half Hour–Half Hour Rule to retrain your brain</li>
+          <li>Rebuild the sanctuary your bedroom was always meant to be</li>
+        </ul>
+        <span class="step-session">Session 3 of 5</span>
+      </div>
+    </div>
+    <div class="program-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-tag">Session Four · Relaxation Response</div>
+        <div class="step-title">RELEASE</div>
+        <div class="step-subtitle">Calming the overactive nervous system</div>
+        <p class="step-desc">Calm the overactive nervous system that keeps you too wired to sleep:</p>
+        <ul class="step-bullets">
+          <li>Master a 4-step relaxation protocol (PMR, breathing, body scan)</li>
+          <li>Map the daytime stress patterns elevating your cortisol by evening</li>
+          <li>Practice the Worry Window to quiet nighttime mind intrusions</li>
+        </ul>
+        <span class="step-session">Session 4 of 5</span>
+      </div>
+    </div>
+    <div class="program-step reveal">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-tag">Session Five · Sleep Hygiene &amp; Maintenance</div>
+        <div class="step-title">REFINE</div>
+        <div class="step-subtitle">Optimizing your environment and preventing relapse</div>
+        <p class="step-desc">Lock in lasting results and protect your progress for life:</p>
+        <ul class="step-bullets">
+          <li>Optimize temperature, light, caffeine timing, and bedroom environment</li>
+          <li>Build a personalized relapse-prevention plan that's yours permanently</li>
+          <li>Leave with the skills to stop any future insomnia within days — not months</li>
+        </ul>
+        <span class="step-session">Session 5 of 5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo">RK</div>
+      <div class="about-badge"><span class="about-badge-num">13+</span><span class="about-badge-text">Years Clinical Sleep Medicine</span></div>
+    </div>
+    <div class="about-content reveal d2">
+      <div class="section-tag">Meet Your Physician</div>
+      <h2 class="section-title">Dr. Rebecca Kempton, MD</h2>
+      <p>I founded Sleep Pro MD because I saw a critical gap in healthcare: thousands of people suffering from insomnia being handed sleeping pills by well-meaning physicians who simply didn't have the time or training to offer something better.</p>
+      <p>As both a physician and a certified behavioral sleep specialist, I bring a unique perspective. I understand the biology of sleep at a deep level, and I have advanced certification in CBT-I — the evidence-based therapy the American College of Physicians now recommends as first-line treatment over all medications.</p>
+      <p>Sleep Pro MD is the only physician-founded sleep consulting practice providing evidence-based, behavioral sleep solutions for infants, children, adolescents, and adults worldwide. My work integrates medical training, behavioral science, and developmental psychology to deliver highly personalized, practical sleep plans.</p>
+      <ul class="credentials">
+        <li>MD — Board Certified Physician</li>
+        <li>CBT-I Certified Specialist</li>
+        <li>Advanced Pediatric Sleep Certification</li>
+        <li>5,000+ Patients Treated Globally</li>
+        <li>Adolescent Sleep Health Expert</li>
+        <li>Medication Elimination Protocols</li>
+        <li>High-Performance Sleep Optimization</li>
+        <li>Worldwide Telehealth Practice</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSOMNIA EDUCATION -->
+<section id="insomnia">
+  <div style="max-width:640px" class="reveal">
+    <div class="section-tag">Sleep Science</div>
+    <h2 class="section-title">Understanding your insomnia</h2>
+    <p style="font-size:1rem;color:var(--text-mid);line-height:1.7;margin-top:1rem">The science of sleep has advanced dramatically in the past decade. Here's what the world's leading researchers want you to know — and what most doctors haven't told you yet.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <div class="info-icon">📋</div>
+      <h3>What Is Insomnia?</h3>
+      <p>The clinical definition: 30+ minutes to fall asleep or return to sleep, 3+ nights per week, for 3+ months, AND daytime impairment. Without daytime impairment, there may be nothing to treat.</p>
+      <div class="info-fact">Key insight: If you're functioning fine during the day, your body may actually be getting what it needs — even if it doesn't feel that way.</div>
+    </div>
+    <div class="info-card reveal d1">
+      <div class="info-icon">⚽</div>
+      <h3>The Ball Rolling Downhill</h3>
+      <p>Acute insomnia is a ball pushed downhill. Once rolling, gravity keeps it going. A million things can start insomnia — stress, grief, illness, a new baby. But only ONE thing sustains long-term insomnia: conditioned arousal.</p>
+      <div class="info-fact">The original trigger is often long gone. The insomnia is now self-perpetuating — a learned behavior that can be unlearned.</div>
+    </div>
+    <div class="info-card reveal d2">
+      <div class="info-icon">💊</div>
+      <h3>Why Pills Fail</h3>
+      <p>Sleeping pills sedate you — they don't produce natural sleep. They bypass your brain's critical sleep architecture, reducing deep sleep and REM. Dependency builds, effectiveness wanes, and stopping creates rebound insomnia worse than before.</p>
+      <div class="info-fact">The ACP, AASM, and NIH all now recommend CBT-I over all medications as first-line treatment for chronic insomnia.</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-icon">🧠</div>
+      <h3>The Real Problem: Too Awake</h3>
+      <p>Most people try to make themselves sleepier. But the research shows the actual problem is you're too AWAKE. Your arousal system is running so hot that even high sleep pressure can't shut it down. CBT-I reduces arousal — not just increases sleepiness.</p>
+      <div class="info-fact">This is why melatonin and sleep hygiene alone rarely fix true insomnia — they don't address the arousal problem.</div>
+    </div>
+    <div class="info-card reveal d1">
+      <div class="info-icon">🔬</div>
+      <h3>The QQRT Framework</h3>
+      <p>Sleep quality is determined by four factors — Quality (sleep stages achieved), Quantity (total hours), Regularity (consistent timing), and Timing (alignment with your chronotype). CBT-I addresses all four simultaneously.</p>
+      <div class="info-fact">Visit QQRT.org for a free sleep assessment based on validated research frameworks.</div>
+    </div>
+    <div class="info-card reveal d2">
+      <div class="info-icon">❤️</div>
+      <h3>The Health Stakes</h3>
+      <p>Insomnia triples the risk of depression and significantly increases suicide risk. It's the most reliable predictor of developing a mental health condition — often preceding and causing it, not just following it. Add cardiovascular, dementia, and cancer risk elevation.</p>
+      <div class="info-fact">Treating insomnia isn't a lifestyle upgrade — it is a medical intervention with serious health consequences if left untreated.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-header reveal">
+    <div class="section-tag">Patient Outcomes</div>
+    <h2 class="section-title">Real people. Real sleep.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"After 8 years of chronic insomnia and every sleeping pill my doctor could prescribe, five sessions with Dr. Kempton gave me my life back. I sleep 7 hours every night now without medication. I still can't believe it."</p>
+      <div class="testimonial-name">Sarah M.</div>
+      <div class="testimonial-detail">Chronic insomnia · 8 years · Chicago, IL</div>
+    </div>
+    <div class="testimonial reveal d1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I was a surgeon running on 5 hours a night and convinced that was just my life. The Restore Method showed me that wasn't true. My performance in the OR has transformed. I wish I'd found this 10 years ago."</p>
+      <div class="testimonial-name">James T., MD</div>
+      <div class="testimonial-detail">High-performance sleep optimization · New York, NY</div>
+    </div>
+    <div class="testimonial reveal d2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The science-based approach was what I needed. No fluff, no supplements, no promises. Just a protocol that actually works. I went from lying awake 2+ hours every night to falling asleep in under 15 minutes."</p>
+      <div class="testimonial-name">Linda K.</div>
+      <div class="testimonial-detail">Sleep onset insomnia · 4 years · Boston, MA</div>
+    </div>
+  </div>
+  <div class="outcomes-strip">
+    <div class="outcome reveal"><span class="outcome-num">75–80%</span><div class="outcome-label">of patients show clinically<br>meaningful improvement</div></div>
+    <div class="outcome reveal d1"><span class="outcome-num">90%</span><div class="outcome-label">reduce or eliminate<br>sleep medications</div></div>
+    <div class="outcome reveal d2"><span class="outcome-num">52%</span><div class="outcome-label">reduction in sleep<br>onset latency</div></div>
+    <div class="outcome reveal d3"><span class="outcome-num">1yr+</span><div class="outcome-label">maintained results<br>post-treatment</div></div>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section id="blogs">
+  <div class="blogs-header">
+    <div class="blogs-intro reveal">
+      <div class="section-tag">Sleep Education</div>
+      <h2 class="section-title">Evidence-Based Insights</h2>
+      <p>Practical, science-backed guidance from the world's leading sleep researchers — curated and contextualized by Dr. Kempton.</p>
+    </div>
+    <a href="#blogs" class="view-all reveal">All Articles →</a>
+  </div>
+  <div class="blogs-grid">
+    <div class="blog-card featured reveal" onclick="openModal('caffeine')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#4A2C1A,#2C1810)">☕</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">Nutrition &amp; Sleep</div>
+        <h3 class="blog-title">The Coffee Conundrum: When and How to Drink Caffeine for Better Sleep</h3>
+        <p class="blog-excerpt">That 2PM latte could still be sabotaging your sleep at midnight. Caffeine has a half-life of 5-6 hours — and a quarter-life of 10-12 hours. Here's your science-backed caffeine action plan.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card reveal d1" onclick="openModal('temperature')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#4A6741,#2C1810)">🌡️</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">Sleep Environment</div>
+        <h3 class="blog-title">The Temperature Sweet Spot: Why Your Bedroom Should Feel Like a Cave</h3>
+        <p class="blog-excerpt">Your body must drop its core temperature by 2-3°F to initiate sleep. At 65°F — and with a hot bath trick — here's the sleep science of temperature.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card reveal d2" onclick="openModal('alcohol')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#7A5C44,#2C1810)">🍷</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">Lifestyle</div>
+        <h3 class="blog-title">The Brutal Truth About Alcohol and Sleep</h3>
+        <p class="blog-excerpt">Alcohol doesn't help you sleep — it sedates you. Even one drink can crush your REM sleep by 20-30% and fragment your rest all night long, without you remembering.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card reveal" onclick="openModal('regularity')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#B85C38,#4A2C1A)">🗓️</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">Sleep Habits</div>
+        <h3 class="blog-title">Why Regularity Beats Every Sleep Hack According to Science</h3>
+        <p class="blog-excerpt">Sleep science is unambiguous: if you take away just one thing, it should be regularity. Consistency outperforms every supplement and gadget on the market — by a wide margin.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card reveal d1" onclick="openModal('morning')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#C9883A,#4A2C1A)">🌅</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">Morning Routine</div>
+        <h3 class="blog-title">Win the Morning, Win the Night: 5 Habits for Better Sleep Tonight</h3>
+        <p class="blog-excerpt">Your sleep tonight is determined by what you do when you wake up this morning. The first 90 minutes after waking are critical for setting your circadian rhythm for the entire day.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card reveal d2" onclick="openModal('worry')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#7A9E7E,#2C1810)">🧠</div>
+      <div class="blog-body">
+        <div class="blog-tag-pill">CBT-I Techniques</div>
+        <h3 class="blog-title">The Worry Window: A CBT-I Fix for Racing Thoughts at Bedtime</h3>
+        <p class="blog-excerpt">It's 11PM and your mind is hosting a production of "Everything You Need to Worry About: The Musical." The CBT-I solution: worry on purpose — just not at bedtime.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <div class="section-tag">Get Started</div>
+      <h2 class="section-title">You deserve to sleep well. Let's begin.</h2>
+      <p>Book a free 20-minute consultation to discuss your sleep history, your goals, and whether The Restore Method™ is the right fit. Telehealth available worldwide — no travel, no waiting rooms, no prescription pad.</p>
+      <a href="/cdn-cgi/l/email-protection#5930373f36192a353c3c29292b36343d773a3634" class="contact-email-btn">📧 Book Your Free Consultation</a>
+      <div class="contact-details">
+        <div class="contact-detail"><div class="contact-detail-icon">🌐</div>Worldwide telehealth — all time zones</div>
+        <div class="contact-detail"><div class="contact-detail-icon">📍</div>Based in Chicago, IL · Serving global clients</div>
+        <div class="contact-detail"><div class="contact-detail-icon">⏱️</div>Response within 24 hours</div>
+      </div>
+    </div>
+    <div class="contact-form reveal d2">
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="First and last name"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Phone (optional)</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="form-group">
+        <label>How long have you had insomnia?</label>
+        <select>
+          <option value="" disabled selected>Select duration</option>
+          <option>Less than 3 months</option>
+          <option>3–12 months</option>
+          <option>1–3 years</option>
+          <option>3–10 years</option>
+          <option>More than 10 years</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tell me about your sleep (optional)</label><textarea placeholder="What does a typical bad night look like? What have you tried? Any questions for Dr. Kempton?"></textarea></div>
+      <button class="form-submit" onclick="handleSubmit(this)">Request Free Consultation</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">Sleep Pro <span>MD</span></a>
+      <p>The only physician-founded sleep consulting practice providing evidence-based, behavioral sleep solutions for infants, children, adolescents, and adults worldwide. CBT-I certified. 13+ years of experience. 5,000+ clients served.</p>
+    </div>
+    <div class="footer-col">
+      <h4>The Program</h4>
+      <ul>
+        <li><a href="#program">The Restore Method™</a></li>
+        <li><a href="#program">Session 1: Reframe</a></li>
+        <li><a href="#program">Session 2: Rhythm</a></li>
+        <li><a href="#program">Session 3: Rebuild</a></li>
+        <li><a href="#program">Session 4: Release</a></li>
+        <li><a href="#program">Session 5: Refine</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#blogs">Sleep Blog</a></li>
+        <li><a href="#insomnia">Sleep Education</a></li>
+        <li><a href="http://QQRT.org" target="_blank">QQRT Sleep Assessment</a></li>
+        <li><a href="#about">About Dr. Kempton</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Free Consultation</a></li>
+        <li><a href="/cdn-cgi/l/email-protection#30595e565f70435c55554040425f5d541e535f5d"><span class="__cf_email__" data-cfemail="bdd4d3dbd2fdced1d8d8cdcdcfd2d0d993ded2d0">[email&#160;protected]</span></a></li>
+        <li><a href="https://sleeppromd.com" target="_blank">sleeppromd.com</a></li>
+        <li><a href="#contact">Chicago, IL · Worldwide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sleep Pro MD. All rights reserved. Dr. Rebecca Kempton, MD, CBT-I Certified.</p>
+    <p>This website is for informational purposes only and does not constitute medical advice.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-tag" id="modal-tag">Sleep Education</div>
+      <h2 class="modal-title" id="modal-title"></h2>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+// Form submit
+function handleSubmit(btn) {
+  btn.textContent = '✓ Request Received — We\'ll be in touch within 24 hours';
+  btn.style.background = '#4A6741';
+  btn.disabled = true;
+}
+
+// Blog articles
+const articles = {
+  caffeine: {
+    tag: 'Nutrition & Sleep',
+    title: 'The Coffee Conundrum: When and How to Drink Caffeine for Better Sleep',
+    body: `<p>You love your coffee. That morning cup (or three) feels non-negotiable. But here's what might surprise you: that 2PM latte could still be sabotaging your sleep at midnight.</p>
+<p>Caffeine has a half-life of about 5-6 hours — meaning after six hours, half of that caffeine is still circulating in your system. Even more significant: caffeine has a quarter-life of 10-12 hours. If you're having coffee at noon, a quarter of that caffeine is still active in your brain when you're trying to fall asleep at midnight.</p>
+<div class="highlight-box"><p>"Having an afternoon coffee is like taking a few sips right before you turn off the lights and expecting to sleep well. Doesn't sound like a great plan."</p></div>
+<h3>The Neuroscience Behind the Crash</h3>
+<p>Your brain accumulates adenosine throughout the day — a neurochemical that creates "sleep pressure." Caffeine works by blocking adenosine receptors, temporarily masking your tiredness. But the adenosine is still building up. When the caffeine wears off hours later, all that accumulated adenosine floods in at once — often right when you're trying to wind down for bed.</p>
+<p>Here's the insidious part: caffeine not only makes it harder to fall asleep, it can reduce your deep sleep by 20-40%, even if you don't remember tossing and turning. You might think you slept fine, but your brain didn't get the restoration it needed. That's why you're reaching for another cup the next morning — a vicious cycle.</p>
+<h3>Your Caffeine Action Plan</h3>
+<ul>
+<li>Limit yourself to 1-3 cups per day maximum</li>
+<li>Stop all caffeine 12-14 hours before bedtime (10PM bedtime = last cup before 10AM)</li>
+<li>Consider decaf in the afternoon if you love the ritual and warmth of coffee</li>
+<li>Wait 90 minutes after waking before your first coffee — let your natural cortisol response do its work first, so caffeine gives you longer-lasting energy</li>
+<li>Start with water. Then caffeine.</li>
+</ul>
+<p>Research on sleep and daytime behavior confirms that recognizing these daytime choices that affect nighttime rest is one of the most powerful things you can do. If giving up your afternoon coffee feels impossible, start small: push it back by one hour this week. Your sleep — and your morning self — will thank you.</p>`
+  },
+  temperature: {
+    tag: 'Sleep Environment',
+    title: 'The Temperature Sweet Spot: Why Your Bedroom Should Feel Like a Cave',
+    body: `<p>Ever notice how you sleep better in a cool hotel room? There's actual science behind that, and it's one of the most underrated sleep factors available to you — completely free.</p>
+<p>To fall asleep and stay asleep, your body needs to drop its core temperature by about 2-3 degrees Fahrenheit. This is why you'll always find it easier to fall asleep in a room that's too cold rather than too hot — at least the cold room is moving your biology in the right direction.</p>
+<div class="highlight-box"><p>Sleep science recommends keeping your bedroom at around 65°F (18°C) for optimal sleep. You can always add blankets. What you can't do is properly cool down in a warm room.</p></div>
+<h3>The Counterintuitive Trick: Take a Hot Bath Before Bed</h3>
+<p>One of the best ways to drop your core body temperature is to take a hot bath or shower about 60-90 minutes before bed. When you immerse yourself in hot water, blood rushes to the surface of your skin. When you get out, your body rapidly cools down as that heat dissipates — mimicking the natural temperature drop your body needs to initiate sleep. Studies show this can increase deep sleep by 10-15% and help you fall asleep up to 25% faster.</p>
+<h3>Warming Your Hands and Feet</h3>
+<p>Gently warming your hands and feet (with socks or a warm water bottle) can also help you fall asleep faster. This encourages blood flow to your extremities, which pulls heat away from your core — the same principle that works in the research literature.</p>
+<h3>Quick Temperature Tips</h3>
+<ul>
+<li>Set your thermostat to 65-68°F at night (use a smart thermostat to automate this)</li>
+<li>Take a warm bath 60-90 minutes before bed</li>
+<li>Wear socks if your feet get cold — warming feet draws heat from your core</li>
+<li>Use breathable, cooling bedding materials</li>
+<li>In the morning, gradually warm your bedroom 30 minutes before your alarm to help you wake more naturally</li>
+</ul>
+<p>Your bedroom should feel like a cool, comfortable cave. Give it a try for a week and notice the difference — this is one of the simplest, most effective, and most overlooked sleep interventions available.</p>`
+  },
+  alcohol: {
+    tag: 'Lifestyle & Sleep',
+    title: 'The Brutal Truth About Alcohol and Sleep (Sorry)',
+    body: `<p>That glass of wine you're using as a sleep aid? It's not helping. In fact, it's probably making everything worse. I know this is hard to hear, especially if you've been using alcohol to unwind for years.</p>
+<p>Sleep research is unequivocal: alcohol is one of the most misunderstood substances when it comes to sleep. Here's what's really happening when you drink before bed.</p>
+<h3>1. You're Not Sleeping — You're Sedated</h3>
+<p>Alcohol doesn't produce natural sleep. It sedates you, knocking out your cortex. During real sleep, your brain is incredibly active, moving through carefully orchestrated stages that serve critical functions for memory, emotional regulation, and physical restoration. During alcohol-induced sedation, this process is severely compromised.</p>
+<h3>2. Your Sleep Becomes Fragmented</h3>
+<p>Alcohol stimulates your fight-or-flight nervous system, causing micro-awakenings throughout the night. Here's the catch: you probably won't remember them. But people who track their sleep with devices like the Oura Ring can see their sleep littered with disruptions after drinking — even after what felt like a good night.</p>
+<h3>3. Your REM Sleep Gets Crushed</h3>
+<p>Alcohol is particularly brutal on REM sleep, which is crucial for emotional regulation, memory consolidation, creativity, and hormone release. When your body metabolizes alcohol, it creates aldehydes that block proper REM sleep. Even moderate drinking before bed can reduce REM by 20-30%.</p>
+<div class="highlight-box"><p>The irony: alcohol impairs REM sleep, which is exactly the medicine your brain needs to process emotional stress. You might be creating the very problem you're trying to solve.</p></div>
+<h3>The Path Forward</h3>
+<p>I'm not asking you to never drink again. But if sleep is a priority, consider these evidence-based steps:</p>
+<ul>
+<li>Stop drinking at least 3-4 hours before bedtime</li>
+<li>Track your sleep with a journal or wearable to see the real impact for yourself</li>
+<li>Experiment with alcohol-free evenings and notice how you feel the next day</li>
+<li>Find alternative wind-down rituals: herbal tea, reading, a warm bath, light stretching</li>
+<li>Even one drink will change the composition of your sleep — be honest with yourself about the dose</li>
+</ul>
+<p>CBT-I research highlights that stimulating substances and behaviors during the day directly impact your ability to relax at night. Alcohol, ironically, is both a stimulant to your nervous system and a sedative to your cortex. This contradiction is exactly why it ruins sleep quality.</p>`
+  },
+  regularity: {
+    tag: 'Sleep Habits',
+    title: 'Why Regularity Beats Every Sleep Hack According to Science',
+    body: `<p>There's no shortage of sleep advice out there — magnesium, weighted blankets, special pillows, white noise machines, mouth tape, sleep trackers, expensive eye masks. While some of these might help around the edges, there's one factor that matters more than all of them combined: regularity.</p>
+<div class="highlight-box"><p>"If you take away just one thing about sleep, it should be regularity. Going to bed and waking up at the same time every single day is the most powerful intervention you can make."</p></div>
+<h3>Why Consistency Matters So Much</h3>
+<p>Your body runs on a 24-hour internal clock called your circadian rhythm. This master clock regulates not just when you feel sleepy, but also your body temperature, hormone release (melatonin and cortisol), metabolism, digestion, blood pressure, immune function, and even your mood and cognitive performance.</p>
+<p>When you keep a consistent sleep schedule, you're training this internal clock. Your body learns when to release sleep-promoting hormones, when to drop your core temperature, and when to make you naturally sleepy. But when your schedule is all over the place — 6 hours Monday, 10 hours Saturday — you're giving your body conflicting signals. It's like experiencing permanent jet lag without ever leaving your time zone.</p>
+<h3>The Weekend Trap</h3>
+<p>Most people maintain a reasonable schedule during the week, then completely disrupt it on weekends. You sleep until 10 or 11AM Saturday, thinking you're "catching up." What you're actually doing is giving yourself social jet lag. By Sunday night, your body has no idea when it's supposed to be sleepy — and you lie there dreading Monday morning.</p>
+<h3>The Hard Truth: Even After a Bad Night, Get Up</h3>
+<p>Even after a terrible night of sleep, get up at your regular time. Don't nap. Don't go to bed early to compensate. Your body will build up strong sleep pressure throughout the day, making it much easier to fall asleep at your normal bedtime. You'll have one rough day — but you'll break the cycle rather than extend it.</p>
+<h3>The 14-Day Challenge</h3>
+<ul>
+<li>Choose a bedtime and wake time that gives you 8 hours in bed</li>
+<li>Set an alarm and get up at that exact time every day — yes, weekends too</li>
+<li>Go to bed at the same time every night</li>
+<li>Track your energy, mood, cognitive sharpness, and how naturally you wake each morning</li>
+<li>After two weeks, you'll likely wake before your alarm — evidence your circadian rhythm has locked in</li>
+</ul>
+<p>Your body is begging for predictability. Give it that gift, and watch your sleep — and your energy, mood, and performance — transform. It's not sexy or exciting, but it works better than any supplement or gadget ever could.</p>`
+  },
+  morning: {
+    tag: 'Morning Routine',
+    title: 'Win the Morning, Win the Night: 5 Habits for Better Sleep Tonight',
+    body: `<p>Most people think good sleep starts when you go to bed. But neuroscientists and sleep experts know the truth: your sleep tonight is determined by what you do when you wake up this morning.</p>
+<p>The first 60-90 minutes after waking are critical for setting up your entire day — including how well you'll sleep tonight. Sleep research confirms: sleep is not something you can just "turn on" at night. It's the culmination of 24 hours of choices, beginning the moment you open your eyes.</p>
+<h3>1. Get Up at the Same Time Every Day (Yes, Even Weekends)</h3>
+<p>This is the single most important thing you can do for your sleep. A consistent wake time anchors your circadian rhythm, which then determines when you'll naturally feel sleepy at night. Sleeping in on weekends — even by 90 minutes — creates social jet lag that affects your ability to fall asleep Sunday night and function Monday morning.</p>
+<h3>2. Get Bright Light Within 30-60 Minutes of Waking</h3>
+<p>Light is the most powerful signal to your brain that it's time to be awake. When light hits your eyes in the morning, it shuts off melatonin production, triggers cortisol release, and sets your circadian rhythm for the next 24 hours — including when your body will start producing melatonin again that evening.</p>
+<ul>
+<li>Open curtains immediately upon waking</li>
+<li>Get outside for 10-30 minutes within the first hour — outdoor light on cloudy days is still far brighter than indoor lighting</li>
+<li>If it's dark out (winter mornings), use a 10,000-lux bright light therapy lamp</li>
+<li>Avoid sunglasses during your morning light exposure</li>
+</ul>
+<h3>3. Hydrate Before You Caffeinate</h3>
+<p>After 7-8 hours of sleep, you're naturally dehydrated. Many people reach for coffee when what their brain actually needs is water first. Drink 16-24 ounces of water within the first 30 minutes of waking. Then wait at least 90 minutes before your first coffee — this allows your natural cortisol response to work on its own, making caffeine more effective and longer-lasting when you do have it.</p>
+<h3>4. Don't Check Your Phone for 30-60 Minutes</h3>
+<p>When you check your phone first thing, you flood your pre-awake brain with information, trigger stress responses from emails and news, and activate your fight-or-flight system before your cognitive defenses are even online. This creates a stress cascade that affects your entire day — and makes it harder to wind down by bedtime.</p>
+<div class="highlight-box"><p>81% of people wake up and immediately grab their phones. Don't be one of them. Give your brain the morning it needs, and your nights will follow.</p></div>
+<h3>5. Move Your Body</h3>
+<p>Morning movement increases your core body temperature (helping you feel alert), reinforces your circadian rhythm, reduces anxiety and stress, and builds appropriate sleep pressure for later. A 10-30 minute walk outside combines light exposure with movement for compounding benefits. Even 5 minutes of gentle stretching is better than none. Morning or midday exercise is ideal — intense late-evening exercise can interfere with your wind-down.</p>
+<p>When you optimize your morning, you set your circadian rhythm properly, manage stress more effectively throughout the day, build appropriate sleep pressure, and make it easier to wind down at night. It's a positive feedback loop — and it starts with your morning routine.</p>`
+  },
+  worry: {
+    tag: 'CBT-I Techniques',
+    title: "The Worry Window: A CBT-I Fix for Racing Thoughts at Bedtime",
+    body: `<p>It's 11PM. You're lying in bed, exhausted. But your mind is hosting a full production of "Everything You Need to Worry About: The Musical." Work deadlines. That awkward conversation from yesterday. Tomorrow's to-do list. Round and round the thoughts spin, each one leading to the next, none of them solving anything.</p>
+<p>Racing thoughts at bedtime are one of the most common complaints among insomnia patients. And CBT-I has a counterintuitive solution: Worry Early.</p>
+<h3>Schedule Your Worry Time</h3>
+<p>The premise is simple but powerful: if you give your worries a designated time and place during the day, they're less likely to ambush you at night. Here's the practice:</p>
+<ul>
+<li>Set a daily 15-minute "Worry Appointment" — ideally mid-afternoon, well before bedtime</li>
+<li>Set a timer. During this time, let yourself worry about anything and everything</li>
+<li>Say your worries out loud, or write them in a journal</li>
+<li>Do NOT try to solve the problems — just acknowledge and externalize the worries</li>
+<li>When the timer goes off, you're done worrying for the day</li>
+</ul>
+<div class="highlight-box"><p>"The goal of scheduled worry time is not to solve your problems. It's to contain your anxious thoughts to a specific boundary — so your bed doesn't become their home."</p></div>
+<h3>Why This Works: The Neuroscience</h3>
+<p>When worries pop up randomly throughout the day and night, your brain learns that "anytime is worry time" — so your prefrontal cortex stays vigilantly activated, scanning for threats. By scheduling a specific worry appointment, you train your brain that there is a proper time and place for worry. When anxious thoughts arise at bedtime, you can tell yourself: "I've acknowledged this. I'll address it during worry time tomorrow." This isn't denial — it's containment.</p>
+<h3>What to Do When Worries Pop Up at Night</h3>
+<p><strong>Keep a Worry Pad by your bed</strong> — not your phone, an actual notebook and pen. When a worry appears at night, jot down 2-3 words to capture it, then tell yourself: "It's written down. I'll deal with it during worry time tomorrow." The act of writing signals to your brain: "This is handled. We won't forget it." The urgency dissipates.</p>
+<p><strong>Return to the present moment.</strong> Worry is always about the future (or rumination about the past). Sleep requires being present. Use the 4-7-8 breathing technique: inhale for 4 counts, hold for 7, exhale slowly for 8. Or try a body scan — slowly notice sensations from your toes to your head without judgment. These anchor you in the present and calm your nervous system.</p>
+<h3>The Bigger Picture: Easing Off the Gas</h3>
+<p>The Worry Window is part of the CBT-I principle of managing daytime arousal. Modern life keeps us constantly revved up — caffeine, screens, news, notifications, work demands. If you're running at high intensity all day and then expect to fall asleep instantly at night, you're going to struggle. Managing worry proactively during the day is one of the most effective ways to gradually reduce your arousal level so that by bedtime, your nervous system is calm enough to allow sleep to happen naturally.</p>
+<p>Give worry a time and a place. Acknowledge it, contain it, and move on. Your brain will learn the new pattern. Start tomorrow: set a 15-minute timer at 3PM. Let yourself worry. When it goes off, move on. Do this for two weeks. You'll be surprised by how much quieter your nights become.</p>`
+  }
+};
+
+function openModal(key) {
+  const a = articles[key];
+  document.getElementById('modal-tag').textContent = a.tag;
+  document.getElementById('modal-title').textContent = a.title;
+  document.getElementById('modal-body').innerHTML = a.body;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').
